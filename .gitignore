@@ -2,3 +2,6 @@ node_modules/
 tools/preview/node_modules/
 *.log
 out/
+public/downloads/*.mp4
+public/downloads/*.png
+public/downloads/*.zip
