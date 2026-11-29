@@ -1,0 +1,15 @@
+UM NATAL COM PAPAI NOEL — entrega para aprovação
+=================================================
+
+1-animatic-natal.mp4       Vídeo completo, 60,5 s, 720x1280, 30 fps, com trilha.
+2-storyboard-natal.png     Folha do storyboard: 12 cenas, 2112x4650.
+3-pacote-completo.zip      Os dois arquivos anteriores juntos.
+4-animatic-leve-400px.mp4  Versão leve (1,9 MB) para enviar por WhatsApp.
+
+COMO BAIXAR
+- No computador: clique no arquivo acima e use "Baixar" (ou botão direito > Salvar).
+- No celular: toque no arquivo e escolha "Baixar" / "Salvar no dispositivo".
+
+O vídeo é a peça principal para aprovação: ritmo, enquadramento,
+legendas e personagem. Aprovado, sigo para o render final em 1080x1920,
+narração em voz e a página HTML da animação.
