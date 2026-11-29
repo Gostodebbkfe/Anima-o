@@ -71,6 +71,15 @@
     <div class="selo" id="selo">● carregando links…</div>
   </header>
 
+  <section class="cartao" style="margin-bottom:16px;border-color:rgba(240,185,63,.45)">
+    <h2>⚡ Arquivo único (funciona sem servidor)</h2>
+    <p>Um só HTML com o vídeo e o storyboard embutidos. Abre em qualquer navegador, sem internet e sem download.</p>
+    <div class="acoes duas">
+      <a class="botao ouro" id="btn-unico" target="_blank" rel="noopener">▶ Abrir animação</a>
+      <a class="botao sec" id="btn-unico-dl">⬇ Salvar HTML</a>
+    </div>
+  </section>
+
   <div class="grade">
     <section class="cartao destaque">
       <h2>Animatic em vídeo</h2>
@@ -144,6 +153,9 @@
 
   const player = document.getElementById("player");
   player.src = ARQ.video;
+  player.addEventListener("error", () => {
+    document.getElementById("selo").textContent = "● vídeo não carregou aqui — use Abrir vídeo";
+  });
 
   document.getElementById("btn-video").href = ARQ.video;
   document.getElementById("btn-video-dl").href = alvo(ARQ.video);
@@ -157,6 +169,12 @@
   pngDl.href = alvo(ARQ.png);
   pngDl.download = "storyboard-natal.png";
 
+  const UNICO = BASE + "/natal-arquivo-unico.html";
+  document.getElementById("btn-unico").href = UNICO;
+  const unicoDl = document.getElementById("btn-unico-dl");
+  unicoDl.href = UNICO;
+  unicoDl.download = "natal-arquivo-unico.html";
+
   document.getElementById("btn-zip").href = alvo(ARQ.zip);
   document.getElementById("btn-zip").download = "natal-pacote.zip";
   document.getElementById("btn-zip-open").href = ARQ.zip;
@@ -167,6 +185,7 @@
   // links com copiar
   const caixa = document.getElementById("links");
   [
+    ["Arquivo único (HTML)", UNICO, "5,0 MB"],
     ["Animatic em vídeo (MP4)", ARQ.video, "6,6 MB"],
     ["Storyboard (PNG)", ARQ.png, "1,3 MB"],
     ["Pacote completo (ZIP)", ARQ.zip, "7,8 MB"],

@@ -31,6 +31,10 @@ function baseDaRequisicao(req) {
 }
 
 const servidor = http.createServer((req, res) => {
+  const t0 = Date.now();
+  res.on("finish", () => {
+    console.log(`${new Date().toISOString()} ${res.statusCode} ${req.method} ${req.url} host=${req.headers.host} ip=${req.socket.remoteAddress} ${Date.now() - t0}ms`);
+  });
   const partes = new URL(req.url || "/", "http://x").searchParams;
   const url = decodeURIComponent((req.url || "/").split("?")[0]);
   const forcarDownload = partes.get("dl") === "1";
