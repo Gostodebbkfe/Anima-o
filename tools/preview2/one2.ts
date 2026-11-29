@@ -1,0 +1,10 @@
+import { createCanvas } from "@napi-rs/canvas";
+import * as fs from "fs";
+import { desenharQuadro2 } from "../../src/natal2/anim2";
+const t = Number(process.argv[2] || "50");
+const cv = createCanvas(540, 960);
+const ctx = cv.getContext("2d") as any;
+ctx.scale(0.5, 0.5);
+desenharQuadro2(ctx, t);
+fs.writeFileSync(process.argv[3] || "/tmp/one2.png", cv.toBuffer("image/png"));
+console.log("ok", t);

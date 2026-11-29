@@ -1,0 +1,11 @@
+import { createCanvas, loadImage } from "@napi-rs/canvas";
+import * as fs from "fs";
+const [src, x, y, w, h, out, esc] = process.argv.slice(2);
+const img = await loadImage(src);
+const s = Number(esc || 1);
+const cv = createCanvas(Math.round(Number(w) * s), Math.round(Number(h) * s));
+const ctx = cv.getContext("2d") as any;
+ctx.imageSmoothingQuality = "high";
+ctx.drawImage(img, Number(x), Number(y), Number(w), Number(h), 0, 0, cv.width, cv.height);
+fs.writeFileSync(out, cv.toBuffer("image/png"));
+console.log("ok");
