@@ -6,8 +6,7 @@
 <title>Um Natal com Papai Noel — downloads</title>
 <style>
   :root{
-    --noite:#0b1224; --noite2:#101a33; --vermelho:#cf222d; --dourado:#f0b93f;
-    --creme:#fbf6ed; --tinta:#2e2523;
+    --noite:#0b1224; --vermelho:#cf222d; --dourado:#f0b93f; --creme:#fbf6ed;
   }
   *{box-sizing:border-box}
   body{
@@ -16,94 +15,49 @@
     background:
       radial-gradient(1200px 700px at 18% -10%, #1d2c53 0%, rgba(29,44,83,0) 60%),
       radial-gradient(900px 600px at 100% 0%, #14224a 0%, rgba(20,34,74,0) 55%),
-      linear-gradient(180deg, #0b1224 0%, #0e1730 45%, #0a1020 100%);
+      linear-gradient(180deg,#0b1224 0%,#0e1730 45%,#0a1020 100%);
   }
-  .neve{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-  .neve i{
-    position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;
-    background:rgba(255,255,255,.8);filter:blur(.3px);
-    animation:cai linear infinite;
-  }
-  @keyframes cai{
-    0%{transform:translate3d(0,-20px,0)}
-    100%{transform:translate3d(24px,105vh,0)}
-  }
-  main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:48px 22px 72px}
-  .topo{text-align:center;margin-bottom:38px}
-  .olhos{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#9fb4d8;margin-bottom:12px}
-  h1{
-    margin:0;font-size:clamp(30px,6vw,54px);line-height:1.05;
-    color:#fff6da;text-shadow:0 4px 0 #3d2521, 0 0 34px rgba(240,185,63,.35);
-  }
+  .neve{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .neve i{position:absolute;top:-10px;border-radius:50%;background:rgba(255,255,255,.8);animation:cai linear infinite}
+  @keyframes cai{0%{transform:translate3d(0,-20px,0)}100%{transform:translate3d(24px,105vh,0)}}
+  main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:40px 20px 72px}
+  .topo{text-align:center;margin-bottom:32px}
+  .olhos{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#9fb4d8;margin-bottom:12px}
+  h1{margin:0;font-size:clamp(28px,5.4vw,50px);line-height:1.06;color:#fff6da;text-shadow:0 4px 0 #3d2521,0 0 34px rgba(240,185,63,.35)}
   h1 span{color:var(--dourado)}
-  .sub{margin:16px auto 0;max-width:560px;color:#c8d6ef;font-size:16px;line-height:1.55}
-  .selo{
-    display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:9px 18px;border-radius:999px;
-    background:rgba(240,185,63,.12);border:1px solid rgba(240,185,63,.38);color:#ffe6a8;
-    font-size:13px;letter-spacing:.06em;text-transform:uppercase;
-  }
-  .grade{display:grid;gap:18px;grid-template-columns:1fr}
-  @media(min-width:760px){.grade{grid-template-columns:1.15fr .85fr}}
-  .cartao{
-    position:relative;border-radius:22px;padding:26px;overflow:hidden;
-    background:linear-gradient(160deg,rgba(28,42,74,.92),rgba(14,22,42,.94));
-    border:1px solid rgba(159,180,216,.22);
-    box-shadow:0 18px 50px rgba(0,0,0,.38);
-  }
-  .cartao.destaque{border-color:rgba(240,185,63,.4);box-shadow:0 18px 60px rgba(240,185,63,.14)}
-  .cartao h2{margin:0 0 6px;font-size:21px;color:#fff6da}
-  .cartao p{margin:0 0 20px;color:#a9bcdc;font-size:14px;line-height:1.5}
-  .baixar{
-    display:inline-flex;align-items:center;gap:11px;width:100%;justify-content:center;
-    padding:16px 20px;border-radius:14px;text-decoration:none;font-weight:800;letter-spacing:.02em;
-    background:linear-gradient(180deg,#e63643,#b3161f);color:#fff;
-    border:1px solid #7d0f16;box-shadow:0 8px 0 #6d0d13, 0 14px 26px rgba(207,34,45,.28);
-    transition:transform .12s ease, box-shadow .12s ease;
-  }
-  .baixar:hover{transform:translateY(-2px);box-shadow:0 10px 0 #6d0d13, 0 18px 30px rgba(207,34,45,.34)}
-  .baixar:active{transform:translateY(4px);box-shadow:0 2px 0 #6d0d13}
-  .baixar.sec{
-    background:linear-gradient(180deg,#2a3d68,#1a2747);border-color:#0f1930;
-    box-shadow:0 8px 0 #0d1528, 0 14px 26px rgba(0,0,0,.3);font-weight:700;
-  }
-  .baixar.sec:hover{box-shadow:0 10px 0 #0d1528, 0 18px 30px rgba(0,0,0,.34)}
-  .lista{display:grid;gap:12px}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .sub{margin:14px auto 0;max-width:600px;color:#c8d6ef;font-size:15.5px;line-height:1.55}
+  .selo{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:8px 17px;border-radius:999px;background:rgba(240,185,63,.12);border:1px solid rgba(240,185,63,.38);color:#ffe6a8;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+  .grade{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:820px){.grade{grid-template-columns:1.1fr .9fr}}
+  .cartao{position:relative;border-radius:22px;padding:24px;background:linear-gradient(160deg,rgba(28,42,74,.94),rgba(14,22,42,.96));border:1px solid rgba(159,180,216,.22);box-shadow:0 18px 50px rgba(0,0,0,.38)}
+  .cartao.destaque{border-color:rgba(240,185,63,.4);box-shadow:0 18px 60px rgba(240,185,63,.12)}
+  .cartao h2{margin:0 0 6px;font-size:20px;color:#fff6da}
+  .cartao p{margin:0 0 16px;color:#a9bcdc;font-size:14px;line-height:1.5}
+  .acoes{display:grid;gap:10px}
+  @media(min-width:520px){.acoes.duas{grid-template-columns:1fr 1fr}}
+  .botao{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border-radius:13px;text-decoration:none;font-weight:800;font-size:14.5px;text-align:center;background:linear-gradient(180deg,#e63643,#b3161f);color:#fff;border:1px solid #7d0f16;box-shadow:0 7px 0 #6d0d13,0 14px 26px rgba(207,34,45,.26);transition:transform .12s ease,box-shadow .12s ease}
+  .botao:hover{transform:translateY(-2px);box-shadow:0 9px 0 #6d0d13,0 18px 30px rgba(207,34,45,.32)}
+  .botao:active{transform:translateY(4px);box-shadow:0 2px 0 #6d0d13}
+  .botao.sec{background:linear-gradient(180deg,#2a3d68,#1a2747);border-color:#0f1930;box-shadow:0 7px 0 #0d1528,0 14px 26px rgba(0,0,0,.3);font-weight:700;font-size:14px}
+  .botao.sec:hover{box-shadow:0 9px 0 #0d1528,0 18px 30px rgba(0,0,0,.34)}
+  .botao.ouro{background:linear-gradient(180deg,#ffd873,#e0a52c);color:#3d2521;border-color:#a97a12;box-shadow:0 7px 0 #a97a12,0 14px 26px rgba(240,185,63,.24);font-weight:900}
+  .botao.ouro:hover{box-shadow:0 9px 0 #a97a12,0 18px 30px rgba(240,185,63,.3)}
+  video{width:100%;border-radius:16px;display:block;background:#05080f;border:1px solid rgba(159,180,216,.25)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .chip{font-size:11.5px;padding:6px 11px;border-radius:999px;background:rgba(159,180,216,.13);color:#c8d6ef;border:1px solid rgba(159,180,216,.2)}
   .chip b{color:#ffe6a8;font-weight:700}
-  .passe{display:grid;gap:14px}
-  .passe .item{display:flex;gap:14px;align-items:flex-start}
-  .num{
-    flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(240,185,63,.16);border:1px solid rgba(240,185,63,.4);color:#ffe6a8;
-    font-weight:800;font-size:13px;
-  }
-  .passe .item p{margin:0;font-size:14px;color:#bccce8;line-height:1.5}
-  .passe .item p b{color:#fff6da}
-  .dica{
-    margin-top:26px;padding:16px 18px;border-radius:14px;font-size:13.5px;line-height:1.6;
-    background:rgba(12,20,38,.7);border:1px dashed rgba(159,180,216,.3);color:#a9bcdc;
-  }
-  .dica b{color:#ffe6a8}
-  footer{text-align:center;margin-top:44px;color:#7e92b5;font-size:12.5px;line-height:1.7}
-  code{background:rgba(255,255,255,.07);padding:2px 7px;border-radius:6px;color:#dbe6f8;font-size:12px}
-  .links{display:grid;gap:11px}
-  .links .linha{
-    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-    background:rgba(8,14,28,.72);border:1px solid rgba(159,180,216,.24);border-radius:12px;padding:10px 12px;
-  }
-  .links .rotulo{flex:0 0 100%;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8ea4c8}
-  .links input{
-    flex:1 1 260px;min-width:0;background:transparent;border:0;color:#dbe6f8;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:6px 2px;
-  }
-  .links input:focus{outline:none;color:#fff6da}
-  .copiar{
-    border:1px solid rgba(159,180,216,.35);background:rgba(159,180,216,.12);color:#dbe6f8;
-    border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;cursor:pointer;
-  }
+  .miniatura{width:100%;border-radius:14px;display:block;border:1px solid rgba(159,180,216,.25);cursor:zoom-in}
+  .links{display:grid;gap:10px}
+  .linha{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:rgba(8,14,28,.72);border:1px solid rgba(159,180,216,.24);border-radius:12px;padding:10px 12px}
+  .rotulo{flex:0 0 100%;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8ea4c8}
+  .linha input{flex:1 1 220px;min-width:0;background:transparent;border:0;color:#dbe6f8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:6px 2px}
+  .copiar{border:1px solid rgba(159,180,216,.35);background:rgba(159,180,216,.12);color:#dbe6f8;border-radius:9px;padding:9px 13px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
   .copiar:hover{background:rgba(240,185,63,.16);border-color:rgba(240,185,63,.45);color:#ffe6a8}
   .copiar.feito{background:rgba(124,240,168,.16);border-color:rgba(124,240,168,.5);color:#8cf0a8}
+  .dica{margin-top:16px;padding:15px 17px;border-radius:13px;font-size:13.5px;line-height:1.6;background:rgba(12,20,38,.72);border:1px dashed rgba(159,180,216,.3);color:#a9bcdc}
+  .dica b{color:#ffe6a8}
+  footer{text-align:center;margin-top:38px;color:#7e92b5;font-size:12.5px;line-height:1.7}
+  code{background:rgba(255,255,255,.07);padding:2px 7px;border-radius:6px;color:#dbe6f8;font-size:12px}
 </style>
 </head>
 <body>
@@ -112,83 +66,111 @@
   <header class="topo">
     <div class="olhos">Storyboard &amp; animatic</div>
     <h1>Um Natal com <span>Papai Noel</span></h1>
-    <p class="sub">12 cenas · 60,5 segundos · 9:16 (1080×1920) · 30 fps.<br />
-      Personagem construído a partir da ficha fixada: turnaround, 6 expressões, poses, óculos, cinto e luvas.</p>
-    <div class="selo">● pronto para aprovação</div>
+    <p class="sub">12 cenas · 60,5 segundos · 9:16 · 30 fps.<br />Personagem construído a partir da ficha fixada: turnaround, 6 expressões, poses, óculos, cinto e luvas.</p>
+    <p class="sub" style="font-size:13px;color:#8ea4c8"><span id="endereco"></span></p>
+    <div class="selo" id="selo">● carregando links…</div>
   </header>
-
-  <div class="dica" style="margin:0 0 20px;border-style:solid;border-color:rgba(240,185,63,.35);background:rgba(240,185,63,.08)">
-    <b>Link direto:</b> os botões abaixo baixam os arquivos desta pasta. Se a prévia abrir em outra aba, copie o endereço dela
-    e acrescente <code>/animatic-natal.mp4</code> (por exemplo: <code>https://…/animatic-natal.mp4</code>) — o download começa na hora.
-  </div>
 
   <div class="grade">
     <section class="cartao destaque">
       <h2>Animatic em vídeo</h2>
-      <p>Prévia animada com trilha e efeitos sonoros. Ideal para aprovar ritmo, enquadramento e legendas.</p>
-      <div class="lista">
-        <a class="baixar" href="./animatic-natal.mp4" download="animatic-natal.mp4">
-          ⬇ Baixar o animatic (MP4 · 720×1280 · 6,6 MB)
-        </a>
-        <a class="baixar sec" href="./natal-pacote.zip" download="natal-pacote.zip">
-          ⬇ Baixar tudo em ZIP (MP4 + storyboard · 7,8 MB)
-        </a>
+      <p>Toque para assistir aqui mesmo. Depois use os botões para abrir em tela cheia ou baixar.</p>
+      <video id="player" controls playsinline preload="metadata" poster=""></video>
+      <div class="acoes duas" style="margin-top:14px">
+        <a class="botao" id="btn-video" target="_blank" rel="noopener">▶ Abrir vídeo</a>
+        <a class="botao ouro" id="btn-video-dl">⬇ Baixar MP4</a>
       </div>
       <div class="meta">
-        <span class="chip"><b>60,5 s</b> de duração</span>
+        <span class="chip"><b>60,5 s</b></span>
+        <span class="chip"><b>720×1280</b></span>
         <span class="chip"><b>30 fps</b></span>
         <span class="chip"><b>H.264</b> + AAC</span>
       </div>
     </section>
 
     <section class="cartao">
-      <h2>Storyboard (folha)</h2>
+      <h2>Storyboard</h2>
       <p>12 cartões com frame, timecode, facetas, câmera, som e narração.</p>
-      <a class="baixar sec" href="./storyboard-natal.png" download="storyboard-natal.png">
-        ⬇ Baixar o storyboard (PNG · 2112×4650 · 1,3 MB)
-      </a>
-      <div class="meta">
-        <span class="chip"><b>12</b> cenas</span>
-        <span class="chip">ficha técnica incluída</span>
+      <a id="link-png" target="_blank" rel="noopener"><img class="miniatura" id="miniatura" alt="Storyboard com as 12 cenas" /></a>
+      <div class="acoes duas" style="margin-top:14px">
+        <a class="botao sec" id="btn-png" target="_blank" rel="noopener">🔍 Ver grande</a>
+        <a class="botao ouro" id="btn-png-dl">⬇ Baixar PNG</a>
       </div>
     </section>
   </div>
 
-  <section class="cartao" style="margin-top:18px">
-    <h2>O que vem depois da aprovação</h2>
-    <div class="passe" style="margin-top:18px">
-      <div class="item"><div class="num">1</div><p><b>Render final em 1080×1920</b> — versão em alta do animatic aprovado.</p></div>
-      <div class="item"><div class="num">2</div><p><b>Narração em voz</b> — sincronizada com as legendas de cada cena.</p></div>
-      <div class="item"><div class="num">3</div><p><b>Página HTML autônoma</b> — animação em canvas + player, publicada em <code>public/natal/</code>.</p></div>
+  <section class="cartao" style="margin-top:16px">
+    <h2>Tudo pronto para baixar</h2>
+    <p>Um único arquivo com o vídeo e o storyboard.</p>
+    <div class="acoes duas">
+      <a class="botao" id="btn-zip">⬇ Baixar pacote ZIP</a>
+      <a class="botao sec" id="btn-zip-open" target="_blank" rel="noopener">Abrir pacote</a>
     </div>
     <div class="dica">
-      <b>Dica:</b> no celular, toque e segure o botão e escolha “Baixar arquivo”. Se a prévia abrir em vez de baixar,
-      use o menu do navegador → <b>Baixar</b>. Os links apontam direto para os arquivos, sem cadastro.
+      <b>Se o botão não fizer nada:</b> o navegador pode estar bloqueando downloads dentro desta prévia.
+      Nesse caso use o botão <b>Abrir vídeo</b> / <b>Ver grande</b> (abrem em outra aba) e salve por lá —
+      ou toque e segure no botão e escolha “Abrir em nova aba”.
     </div>
   </section>
 
-
-  <section class="cartao" style="margin-top:18px">
+  <section class="cartao" style="margin-top:16px">
     <h2>Links diretos</h2>
-    <p>Copie e cole onde precisar — cada endereço baixa o arquivo na hora, sem cadastro.</p>
+    <p>Copie e cole onde precisar. Cada endereço abre o arquivo na hora.</p>
     <div class="links" id="links"></div>
   </section>
 
   <footer>
     Animação original em cartoon 3D · personagem baseado na ficha “Papai Noel Animado”.<br />
-    Arquivos: <code>animatic-natal.mp4</code> · <code>storyboard-natal.png</code> · <code>natal-pacote.zip</code>
+    <code>animatic-natal.mp4</code> · <code>storyboard-natal.png</code> · <code>natal-pacote.zip</code>
   </footer>
 </main>
 <script>
-  // links absolutos + copiar
-  const ARQUIVOS = [
-    ["Animatic em vídeo (MP4)", "animatic-natal.mp4", "6,6 MB"],
-    ["Storyboard (PNG)", "storyboard-natal.png", "1,3 MB"],
-    ["Pacote completo (ZIP)", "natal-pacote.zip", "7,8 MB"],
-  ];
+  // base absoluta: injetada pelo servidor em __BASE__
+  const MARCA = "__" + "BASE" + "__";
+  let BASE = "__BASE__";
+  if (BASE === MARCA) {
+    BASE = /^https?:$/.test(location.protocol)
+      ? location.origin + location.pathname.replace(/index\.html$/, "").replace(/\/$/, "")
+      : "";
+  }
+  if (BASE.endsWith("/")) BASE = BASE.slice(0, -1);
+
+  const ARQ = {
+    video: BASE + "/animatic-natal.mp4",
+    png: BASE + "/storyboard-natal.png",
+    zip: BASE + "/natal-pacote.zip",
+  };
+  const alvo = (u) => (u + "?dl=1");
+
+  const player = document.getElementById("player");
+  player.src = ARQ.video;
+
+  document.getElementById("btn-video").href = ARQ.video;
+  document.getElementById("btn-video-dl").href = alvo(ARQ.video);
+  document.getElementById("btn-video-dl").download = "animatic-natal.mp4";
+
+  const miniatura = document.getElementById("miniatura");
+  miniatura.src = ARQ.png;
+  document.getElementById("link-png").href = ARQ.png;
+  document.getElementById("btn-png").href = ARQ.png;
+  const pngDl = document.getElementById("btn-png-dl");
+  pngDl.href = alvo(ARQ.png);
+  pngDl.download = "storyboard-natal.png";
+
+  document.getElementById("btn-zip").href = alvo(ARQ.zip);
+  document.getElementById("btn-zip").download = "natal-pacote.zip";
+  document.getElementById("btn-zip-open").href = ARQ.zip;
+
+  document.getElementById("selo").textContent = BASE ? "● links prontos" : "● abra esta página pelo servidor de prévia";
+  document.getElementById("endereco").textContent = BASE ? "Endereço desta página: " + BASE + "/" : "";
+
+  // links com copiar
   const caixa = document.getElementById("links");
-  const base = location.protocol.startsWith("http") ? location.origin + location.pathname.replace(/index\.html$/, "") : "";
-  ARQUIVOS.forEach(([rotulo, nome, tam]) => {
+  [
+    ["Animatic em vídeo (MP4)", ARQ.video, "6,6 MB"],
+    ["Storyboard (PNG)", ARQ.png, "1,3 MB"],
+    ["Pacote completo (ZIP)", ARQ.zip, "7,8 MB"],
+  ].forEach(([rotulo, url, tam]) => {
     const linha = document.createElement("div");
     linha.className = "linha";
     const rot = document.createElement("span");
@@ -196,20 +178,20 @@
     rot.textContent = rotulo + " · " + tam;
     const campo = document.createElement("input");
     campo.readOnly = true;
-    campo.value = base ? base + nome : nome;
-    const link = document.createElement("a");
-    link.className = "copiar";
-    link.href = "./" + nome;
-    link.download = nome;
-    link.textContent = "Abrir";
+    campo.value = url;
+    const ver = document.createElement("a");
+    ver.className = "copiar";
+    ver.href = url;
+    ver.target = "_blank";
+    ver.rel = "noopener";
+    ver.textContent = "Abrir";
     const botao = document.createElement("button");
     botao.className = "copiar";
     botao.type = "button";
-    botao.textContent = "Copiar link";
+    botao.textContent = "Copiar";
     botao.addEventListener("click", async () => {
-      const valor = campo.value;
       try {
-        await navigator.clipboard.writeText(valor);
+        await navigator.clipboard.writeText(campo.value);
       } catch {
         campo.select();
         document.execCommand("copy");
@@ -217,25 +199,25 @@
       botao.textContent = "Copiado!";
       botao.classList.add("feito");
       setTimeout(() => {
-        botao.textContent = "Copiar link";
+        botao.textContent = "Copiar";
         botao.classList.remove("feito");
       }, 1800);
     });
-    linha.append(rot, campo, link, botao);
+    linha.append(rot, campo, ver, botao);
     caixa.appendChild(linha);
   });
 
-  // neve leve, só decoração
-  const n = document.getElementById('neve');
-  const qtd = matchMedia('(max-width: 640px)').matches ? 26 : 46;
+  // neve decorativa
+  const n = document.getElementById("neve");
+  const qtd = matchMedia("(max-width: 640px)").matches ? 24 : 42;
   for (let i = 0; i < qtd; i++) {
-    const s = document.createElement('i');
+    const s = document.createElement("i");
     const d = 13 + Math.random() * 22;
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.width = s.style.height = (3 + Math.random() * 5).toFixed(1) + 'px';
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.width = s.style.height = (3 + Math.random() * 5).toFixed(1) + "px";
     s.style.opacity = (0.25 + Math.random() * 0.6).toFixed(2);
-    s.style.animationDuration = d.toFixed(1) + 's';
-    s.style.animationDelay = (-Math.random() * d).toFixed(1) + 's';
+    s.style.animationDuration = d.toFixed(1) + "s";
+    s.style.animationDelay = (-Math.random() * d).toFixed(1) + "s";
     n.appendChild(s);
   }
 </script>

@@ -1,7 +1,9 @@
 /**
  * Servidor de downloads (com suporte a Range para vídeo).
  * Uso: node tools/download/servidor.js [porta]
- * Serve a pasta public/downloads em http://0.0.0.0:<porta>/
+ *
+ * - "/"            → página de downloads, com URLs absolutas injetadas (__BASE__)
+ * - "/<arquivo>"   → abre no navegador (inline); use "?dl=1" para forçar o download
  */
 const http = require("http");
 const fs = require("fs");
@@ -19,8 +21,19 @@ const TIPOS = {
   ".js": "text/javascript; charset=utf-8",
 };
 
+/** base absoluta como o navegador do usuário vê (atrás do proxy de prévia) */
+function baseDaRequisicao(req) {
+  const fwdHost = req.headers["x-forwarded-host"];
+  const host = (fwdHost || req.headers.host || "").toString().split(",")[0].trim();
+  const fwdProto = req.headers["x-forwarded-proto"];
+  const proto = (fwdProto || (/^(localhost|127\.|0\.0\.0\.0)/.test(host) ? "http" : "https")).toString().split(",")[0].trim();
+  return host ? `${proto}://${host}` : "";
+}
+
 const servidor = http.createServer((req, res) => {
+  const partes = new URL(req.url || "/", "http://x").searchParams;
   const url = decodeURIComponent((req.url || "/").split("?")[0]);
+  const forcarDownload = partes.get("dl") === "1";
   const rel = url === "/" ? "index.html" : url.replace(/^\/+/, "");
   const arquivo = path.join(RAIZ, rel);
 
@@ -31,21 +44,38 @@ const servidor = http.createServer((req, res) => {
 
   fs.stat(arquivo, (err, st) => {
     if (err || !st.isFile()) {
-      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Arquivo não encontrado");
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Arquivo nao encontrado: " + rel);
       return;
     }
     const ext = path.extname(arquivo).toLowerCase();
     const tipo = TIPOS[ext] || "application/octet-stream";
     const nome = path.basename(arquivo);
-    const disposicao = ext === ".html" ? "inline" : `attachment; filename="${nome}"`;
+    const ehHtml = ext === ".html";
 
     const cab = {
       "Content-Type": tipo,
-      "Content-Disposition": disposicao,
       "Accept-Ranges": "bytes",
-      "Cache-Control": "public, max-age=600",
+      "Cache-Control": "no-store",
       "Access-Control-Allow-Origin": "*",
+      "Access-Control-Expose-Headers": "Content-Length, Content-Range, Content-Disposition",
+      // inline = abre no navegador (não depende de download permitido no iframe)
+      "Content-Disposition": `${ehHtml || !forcarDownload ? "inline" : "attachment"}; filename="${nome}"`,
     };
+
+    // página: injeta a base absoluta para os links funcionarem em qualquer aba
+    if (ehHtml) {
+      const base = baseDaRequisicao(req);
+      fs.readFile(arquivo, "utf8", (err2, texto) => {
+        if (err2) {
+          res.writeHead(500).end("erro");
+          return;
+        }
+        const html = texto.replaceAll("__BASE__", base);
+        res.writeHead(200, { ...cab, "Content-Length": Buffer.byteLength(html) });
+        res.end(html);
+      });
+      return;
+    }
 
     const range = req.headers.range;
     if (range && /^bytes=\d*-\d*$/.test(range)) {
