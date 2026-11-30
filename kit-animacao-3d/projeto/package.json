@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "render:natal": "python3 scripts/render_natal.py",
-    "render:natal3d": "python3 scripts/render_natal_cinematico.py"
+    "render:natal3d": "python3 scripts/render_natal_cinematico.py",
+    "render:shorts": "python3 scripts/render_natal_shorts.py"
   },
   "dependencies": {
     "@react-three/fiber": "8.18.0",

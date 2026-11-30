@@ -1,23 +1,32 @@
-# Curta de Natal em 3D — 20 segundos
+# Vídeos de Natal
 
-- **Vídeo novo:** `natal_3d_20s.mp4`
+## YouTube Shorts — “Presente ou carvão?”
+
+- **Arquivo:** `natal_shorts_carvao.mp4`
+- **Formato:** MP4 (H.264 + AAC), vertical 1080×1920, 30 fps, 34 s
+- **História:** na tradição antiga, Ana recebe um brinquedo por ser gentil e compartilhar; Pedro, que aprontou e não quis dividir, encontra carvão na meia. Um bilhete oferece uma nova chance, e ele decide ajudar a irmã.
+- **Visual e áudio:** cenas 3D em formato vertical, câmera e neve animadas, narração em português do Brasil com a voz escolhida `voice-00` e trilha instrumental.
+- **Capa:** `natal_shorts_capa.jpg`
+
+[Assistir ou baixar o YouTube Short (MP4)](https://raw.githubusercontent.com/Gostodebbkfe/Anima-o/arena/0329c6bb-anima-o/entregas/natal_shorts_carvao.mp4)
+
+## Curta em 16:9 — “Uma história de Natal”
+
+- **Arquivo:** `natal_3d_20s.mp4`
 - **Formato:** MP4 (H.264 + AAC), 1920×1080, 30 fps, 20 s
-- **Cena:** curta cinematográfico baseado no layout anexado, com o mesmo Papai Noel e o menino, chegada com presente, entrega, reação e aceno final. O vídeo usa quadros 3D novos, movimentos de câmera, neve animada, narração em português do Brasil (voz escolhida `voice-00`) e trilha instrumental original.
-- **Miniatura:** `natal_3d_miniatura.jpg`
-- **Versão anterior:** `natal_20s.mp4`
+- **Capa:** `natal_3d_miniatura.jpg`
 
-## Download direto
+[Assistir ou baixar o curta de 20 segundos](https://raw.githubusercontent.com/Gostodebbkfe/Anima-o/arena/0329c6bb-anima-o/entregas/natal_3d_20s.mp4)
 
-[Assistir ou baixar o novo curta 3D (MP4)](https://raw.githubusercontent.com/Gostodebbkfe/Anima-o/arena/0329c6bb-anima-o/entregas/natal_3d_20s.mp4)
-
-## Recriar o novo curta
+## Renderizar
 
 Na pasta `kit-animacao-3d/projeto`:
 
 ```bash
 npm ci
 python3 -m pip install -r requirements-render.txt
-npm run render:natal3d
+npm run render:shorts      # YouTube Shorts vertical
+npm run render:natal3d     # curta horizontal de 20 s
 ```
 
-O renderer está em `scripts/render_natal_cinematico.py`; as cenas e os quadros-chave ficam em `public/natal/`.
+Os renderizadores e quadros-chave ficam em `scripts/` e `public/natal/`.
