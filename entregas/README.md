@@ -1,22 +1,23 @@
-# Vídeo de Natal — 20 segundos
+# Curta de Natal em 3D — 20 segundos
 
-- **Arquivo:** `natal_20s.mp4`
+- **Vídeo novo:** `natal_3d_20s.mp4`
 - **Formato:** MP4 (H.264 + AAC), 1920×1080, 30 fps, 20 s
-- **Direção visual:** usa o layout fornecido como referência para o cenário da entrega de presentes e a vila nevada. O Papai Noel 3D aparece em duas poses — entregando um presente e acenando — com neve, legendas, locução em português do Brasil (voz escolhida `voice-00`) e trilha instrumental original.
-- **Miniatura:** `natal_miniatura.jpg`
+- **Cena:** curta cinematográfico baseado no layout anexado, com o mesmo Papai Noel e o menino, chegada com presente, entrega, reação e aceno final. O vídeo usa quadros 3D novos, movimentos de câmera, neve animada, narração em português do Brasil (voz escolhida `voice-00`) e trilha instrumental original.
+- **Miniatura:** `natal_3d_miniatura.jpg`
+- **Versão anterior:** `natal_20s.mp4`
 
 ## Download direto
 
-[Baixar o vídeo natalino (MP4)](https://raw.githubusercontent.com/Gostodebbkfe/Anima-o/arena/0329c6bb-anima-o/entregas/natal_20s.mp4)
+[Assistir ou baixar o novo curta 3D (MP4)](https://raw.githubusercontent.com/Gostodebbkfe/Anima-o/arena/0329c6bb-anima-o/entregas/natal_3d_20s.mp4)
 
-## Recriar o vídeo
+## Recriar o novo curta
 
 Na pasta `kit-animacao-3d/projeto`:
 
 ```bash
 npm ci
 python3 -m pip install -r requirements-render.txt
-npm run render:natal
+npm run render:natal3d
 ```
 
-O renderer é `scripts/render_natal.py`; os recortes do personagem e a referência visual ficam em `public/natal/`.
+O renderer está em `scripts/render_natal_cinematico.py`; as cenas e os quadros-chave ficam em `public/natal/`.
