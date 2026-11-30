@@ -1,0 +1,11 @@
+node_modules/
+out/
+__pycache__/
+*.tsbuildinfo
+.DS_Store
+
+# O kit completo está em kit-animacao-3d.zip; este diretório mantém só o render natalino.
+public/exemplo/
+remotion.config.ts
+src/
+tsconfig.json

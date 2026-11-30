@@ -1,0 +1,6 @@
+# Local extraction of the packaged animation kit; the project subfolder is versioned separately.
+/kit-animacao-3d/*
+!/kit-animacao-3d/projeto/
+
+# Temporary download server from local transfer testing.
+/entregas/download-server.mjs
